@@ -2,6 +2,11 @@
 
 What changed in each version of we-go/wp-go, newest first. Versions follow semver and match the git tags (`vX.Y.Z`).
 
+## 1.1.1 — 2026-12-14
+
+- CSS Bottom Layer: the admin bar's CSS stays out of the `wp` layer: `admin-bar` and any stylesheet that depends on it (Yoast's, WP-Go Languages' flags on the site). In the layer the theme's element resets reached into the bar, and WordPress 7.2's new "Skip toolbar" link took the theme's `a { position: relative }` and pushed every item below the bar.
+- Tests: the Editor Changes script data is read whatever its index; WordPress 7.2 stores a handle's first inline script at `[0]`, not `[1]`.
+
 ## 1.1.0 — 2026-11-13
 
 - Editor: the page shell shows the meta boxes' unsaved ACF fields and the unsaved title as they're typed, half a second after the last change, not only after a save. Nothing is written: the values stand in for the saved ones for the shell's request alone, which carries a nonce.

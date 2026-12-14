@@ -65,7 +65,8 @@ if (wp_go_requirement_met('acf') && acf_get_block_types()) {
 section('What the script is given');
 
 wp_go_editor_changes_assets([], false);
-$data = (string) (wp_scripts()->get_data('wg-editor-changes', 'before')[1] ?? '');
+// every inline script before it: WordPress 7.2 puts the first at [0], 7.1 at [1] after a false
+$data = implode("\n", array_filter((array) wp_scripts()->get_data('wg-editor-changes', 'before')));
 check('on a form\'s screen: the script, the styles', wp_script_is('wg-editor-changes', 'enqueued') && wp_style_is('wg-editor-changes', 'enqueued'));
 check('told it\'s not the block editor, given no field labels', str_contains($data, '"blockEditor":false') && str_contains($data, '"fields":{}'));
 check('with its texts: the button, the groups, Yoast\'s fields', str_contains($data, '"button":') && str_contains($data, '"groups":') && str_contains($data, '"yoast_wpseo_metadesc":'));
@@ -73,7 +74,7 @@ check('with its texts: the button, the groups, Yoast\'s fields', str_contains($d
 wp_dequeue_script('wg-editor-changes');
 wp_deregister_script('wg-editor-changes');
 wp_go_editor_changes_assets(['wp-data'], true);
-$data = (string) (wp_scripts()->get_data('wg-editor-changes', 'before')[1] ?? '');
+$data = implode("\n", array_filter((array) wp_scripts()->get_data('wg-editor-changes', 'before')));
 check('in the block editor: told so, with the labels, and its dependencies', str_contains($data, '"blockEditor":true') && in_array('wp-data', wp_scripts()->registered['wg-editor-changes']->deps, true));
 
 $GLOBALS['current_screen'] = null;

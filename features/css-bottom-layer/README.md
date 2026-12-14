@@ -28,6 +28,10 @@ theme's unlayered CSS, which won anyway.
 | stylesheets (`<link>`) | a `<style>` with `@import url(…) layer(wp)` in its place, keeping its media |
 | the canvas: wp-admin's `common.css` and `forms.css`, block-library's `reset.css`, `style.css`, `classic-themes.css` | the `<link>` disabled, and an `@import … layer(wp)` beside it (`css-bottom-layer.js`) |
 
+The admin bar's CSS stays out: `admin-bar` and any stylesheet that depends on it (Yoast's, WP-Go
+Languages' flags on the site). It is WordPress's UI, scoped to `#wpadminbar`; in the layer, the
+theme's element resets (`a`, `svg`, `ul`…) reach into it.
+
 Only what goes through WordPress's style queue. A theme that prints its own tags keeps them out of
 here; a handle it queues but wants left unlayered goes on the filter:
 

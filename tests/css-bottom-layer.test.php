@@ -96,6 +96,15 @@ $link = "<link rel='stylesheet' id='zz-test-skipped-css' href='https://example.t
 same($link, wp_go_css_layer_wrap_stylesheet($link, 'zz-test-skipped', 'https://example.test/a.css', 'all'), 'a skipped handle keeps its <link>');
 same($link, wp_go_css_layer_wrap_stylesheet($link, 'zz-test', '', 'all'), 'a tag with no href is left alone');
 
+// the admin bar's CSS stays out, or the theme's element resets reach into it
+wp_register_style('zz-test-on-admin-bar', 'https://example.test/bar.css', ['admin-bar']);
+wp_register_style('zz-test-on-other', 'https://example.test/other.css', ['dashicons']);
+check('admin-bar is left unlayered', wp_go_css_layer_skip('admin-bar'));
+check('and so is a stylesheet that depends on it (Yoast\'s, the flags on the site)', wp_go_css_layer_skip('zz-test-on-admin-bar'));
+check('one with other dependencies is layered', !wp_go_css_layer_skip('zz-test-on-other'));
+$bar = "<link rel='stylesheet' id='zz-test-on-admin-bar-css' href='https://example.test/bar.css' media='all' />\n";
+same($bar, wp_go_css_layer_wrap_stylesheet($bar, 'zz-test-on-admin-bar', 'https://example.test/bar.css', 'all'), 'it keeps its <link>');
+
 wp_register_style('zz-test-print', 'https://example.test/zz.css?ver=2&a=b', [], null, 'print');
 ob_start();
 wp_styles()->do_item('zz-test-print');

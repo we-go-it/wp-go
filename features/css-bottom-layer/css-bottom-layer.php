@@ -41,7 +41,25 @@ function wp_go_css_layer_skip(string $handle): bool
      */
     $skip ??= (array) apply_filters('wp_go_css_layer_skip', []);
 
-    return in_array($handle, $skip, true);
+    return in_array($handle, $skip, true) || wp_go_css_layer_is_admin_bar($handle);
+}
+
+/**
+ * Whether a handle is the admin bar's CSS: `admin-bar`, or a stylesheet that
+ * depends on it (Yoast's, WP-Go Languages' flags on the site).
+ *
+ * The admin bar is WordPress's UI, not the page's. In the layer, the theme's
+ * element resets (`a`, `svg`, `ul`…) beat its rules, which are all scoped to
+ * #wpadminbar: WordPress 7.2's "Skip toolbar" link took the theme's
+ * `a { position: relative }` and pushed the bar's items down. A plugin's
+ * admin bar CSS goes with it, or core's `#wpadminbar *` reset, unlayered,
+ * beats that instead.
+ */
+function wp_go_css_layer_is_admin_bar(string $handle): bool
+{
+    $style = wp_styles()->registered[$handle] ?? null;
+
+    return $handle === 'admin-bar' || ($style && in_array('admin-bar', (array) $style->deps, true));
 }
 
 /**
