@@ -1,20 +1,27 @@
 /* The Fields tab, in Settings (meta-box-sidebar.js). While it is open, core's
    indicator goes under it: core places the tab list's ::before with
    --selected-left/-right/-width, set inline for the tab it has selected, and
-   these win over them. */
+   these win over them. Since WordPress 7.2 it's an element of its own beside
+   the tabs, placed by --active-tab-left/-width, with their unit. */
 .wg-fields-tab-open .editor-sidebar__panel-tabs [role="tablist"] {
   --selected-left: var(--wg-fields-tab-left) !important;
   --selected-right: var(--wg-fields-tab-right) !important;
   --selected-width: var(--wg-fields-tab-width) !important;
 }
 
+.wg-fields-tab-open .editor-sidebar__panel-tabs [role="tablist"] > [role="presentation"] {
+  --active-tab-left: calc(var(--wg-fields-tab-left) * 1px) !important;
+  --active-tab-width: calc(var(--wg-fields-tab-width) * 1px) !important;
+}
+
 /* Between Page and Block: the tab list is a flex row, and the tab is
-   portalled in after core's two. Core's own tabs carry `data-tab-id`. */
+   portalled in after core's two. Block is the second of core's tabs: it
+   carried `data-tab-id` until WordPress 7.2. The id on ours wins over it. */
 .editor-sidebar__panel-tabs [role="tablist"] > #wg-fields-tab {
   order: 1;
 }
 
-.editor-sidebar__panel-tabs [role="tablist"] > [data-tab-id="edit-post/block"] {
+.editor-sidebar__panel-tabs [role="tablist"] > [role="tab"]:nth-of-type(2) {
   order: 2;
 }
 

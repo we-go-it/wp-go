@@ -232,14 +232,17 @@ toggle inside the heading's.
   while `core/interface`'s active area is `edit-post/document` or `edit-post/block`. The tab copies
   the class names of core's first tab and of the span inside it (its styled components'). If the
   classes are renamed, the tab isn't there; if the markup changes, it looks unlike core's.
-- **The tab leans on core's Tabs internals.** Core's indicator is the tab list's `::before`,
-  placed by `--selected-left` / `--selected-right` / `--selected-width`, which core sets inline
-  for its own selected tab; `meta-box-sidebar.css` overrides them with `!important` while Fields
-  is open (`wg-fields-tab-open` on `<body>`). If they're renamed, the line stays under Page or
+- **The tab leans on core's Tabs internals.** Core's indicator is, since WordPress 7.2 (its tabs
+  are Base UI's), a `[role="presentation"]` element in the tab list, placed by `--active-tab-left`
+  / `--active-tab-width`; before, the tab list's `::before`, placed by `--selected-left` /
+  `--selected-right` / `--selected-width`, with no unit. Core sets them inline for its own
+  selected tab; `meta-box-sidebar.css` overrides both with `!important` while Fields is open
+  (`wg-fields-tab-open` on `<body>`). If they're renamed, the line stays under Page or
   Block. Core's panels are hidden as the `[role="tabpanel"]` children of `.editor-sidebar__panel`.
   If that changes, both show, Fields under core's. Core's tabs keep their own `aria-selected`.
-  The tab is put between Page and Block with `order` in the flex row, by core's
-  `data-tab-id="edit-post/block"` on Block. If that attribute goes, Fields shows last. Arrow keys
+  The tab is put between Page and Block with `order` in the flex row, Block taken as the second
+  button of the tab list (7.2 dropped its `data-tab-id`). If core adds a tab or changes their
+  order, Fields shows in the wrong place. Arrow keys
   follow core's tabs only, so they never reach Fields.
   Leaving Fields: a click (or arrow key) on Page or Block, caught on the tab list since core
   ignores a click on its already selected tab, or a block newly selected
