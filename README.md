@@ -17,6 +17,7 @@ of, before they were merged: Editor's modules (now the editor feature, and css-b
 | Container Pages | [container-pages](features/container-pages/README.md) | a flag for a page that exists only so its children have an address: no editor, a 404, out of search and the sitemap |
 | 404 Page | [not-found-page](features/not-found-page/README.md) | a page editors write, picked on the settings page, handed to the theme's 404.php in the visitor's language |
 | Import Export | [import-export](features/import-export/README.md) | "Export Excel" and "Import Excel" on the admin list of each post type and taxonomy |
+| Content Migrations | [migrations](features/migrations/README.md) | Craft CMS's content migrations: PHP files that change the content, applied once each and in order, from a Tools screen or `wp migrations`, in a transaction |
 | Dev Tools | [dev-tools](features/dev-tools/README.md) | the switch a theme's dev tools ask (`?devtools=<secret>`, configurable), and their pages never indexed or cached |
 
 The features don't need each other, but for one: static-cache is an adapter of cache-tags, and

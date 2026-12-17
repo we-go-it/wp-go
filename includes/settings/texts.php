@@ -65,6 +65,10 @@ function wp_go_settings_texts(): array
                 _x('Import Export', 'includes/settings/texts.php', 'wp-go'),
                 _x('"Export Excel" and "Import Excel" on the admin list of each post type and taxonomy: a row per post or term, a column per field, and the edited file read back.', 'includes/settings/texts.php', 'wp-go'),
             ],
+            'migrations' => [
+                _x('Content Migrations', 'includes/settings/texts.php', 'wp-go'),
+                _x('Craft CMS\'s content migrations: PHP files that change the site\'s content, applied once each and in order on every environment, from a Tools screen or the command line, in a transaction that is rolled back when one fails.', 'includes/settings/texts.php', 'wp-go'),
+            ],
         ],
         'features' => [
             'editor' => [

@@ -2,6 +2,10 @@
 
 What changed in each version of we-go/wp-go, newest first. Versions follow semver and match the git tags (`vX.Y.Z`).
 
+## 1.2.0 — 2026-12-17
+
+- Migrations: a new feature, a port of Craft CMS's content migrations. A migration is a PHP file in the site's `migrations/` folder (on Bedrock, the project's root, outside the web root; elsewhere, the active theme's), applied once each and in the order of its name, on every environment, in a database transaction rolled back when it throws or returns false. Applied from the Tools > Content Migrations screen or with `wp migrations` (`create`, `list`, `up`, `down`, `redo`, `to`, `mark`). The database is backed up first to `storage/backups/`, the last 20 kept (`--no-backup` to go without). Beyond Craft's: a lock against two runs at once, the error and the output shown on the screen, the object cache emptied and the static cache purged after.
+
 ## 1.1.2 — 2026-12-17
 
 - Editor: on WordPress 7.2, whose sidebar tabs are built on another library, the Fields tab is between Page and Block again, and the line under the open tab follows it; it stayed under Page. Earlier versions are unchanged.
